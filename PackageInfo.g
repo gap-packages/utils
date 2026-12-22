@@ -61,7 +61,7 @@ Persons := [
     FirstNames    := "Christopher",
     IsAuthor      := true,
     IsMaintainer  := false,
-    WWWHome       := "https://caj.host.cs.st-andrews.ac.uk/",
+    WWWHome       := "https://heather.cafe/",
     Email         := "caj21@st-andrews.ac.uk",
   ),
   rec( 
