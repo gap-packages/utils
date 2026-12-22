@@ -37,8 +37,8 @@ with all the automorphisms of <M>G</M>.
 In all these cases it may not be desirable to construct a list of 
 homomorphisms, but just implement an iterator, and that is what is done here. 
 The operation <C>AllIsomorphismsNumber</C> returns the number of isomorphisms 
-iterated over (this is, of course, just the order of the automorphisms group). 
-The operation <C>AllIsomorphisms</C> produces the list or isomorphisms.
+iterated over (this is, of course, just the order of the automorphism group). 
+The operation <C>AllIsomorphisms</C> produces the list of isomorphisms.
 <P/> 
 <Example><![CDATA[
 gap> G := DihedralGroup(6);;
@@ -71,7 +71,7 @@ The manual entry for the operation <C>AllSubgroups</C> states that it is only
 intended to be used on small examples in a classroom situation. 
 Access to all subgroups was required by the <Package>XMod</Package> package, 
 so this iterator was introduced here. 
-It used the operations <C>LatticeSubgroups(G)</C> 
+It uses the operations <C>LatticeSubgroups(G)</C> 
 and <C>ConjugacyClassesSubgroups(lat)</C>, and then iterates 
 over the entries in these classes. 
 <P/> 

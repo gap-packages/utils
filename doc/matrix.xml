@@ -96,7 +96,7 @@ gap> L3 := DirectSumDecompositionMatrices( M3 );
 
 The current method does not, however, catch all possible decompositions. 
 In the following example the matrix <M>M_5</M> has its third row 
-and third column extirely zero, and the only decomposition found 
+and third column entirely zero, and the only decomposition found 
 has a <M>[0]</M> factor. 
 There are clearly two <M>2</M>-factor decompositions with a 
 <M>2</M>-by-<M>3</M> and a <M>3</M>-by-<M>2</M> factor, 

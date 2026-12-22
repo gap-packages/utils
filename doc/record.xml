@@ -44,7 +44,7 @@ gap> [a,b,c];
          Arg="defaults, useroptions" />
 
 <Description>
-This functions has been transferred by Chris Jefferson from other packages. 
+This function has been transferred by Chris Jefferson from other packages. 
 It simplifies the handling of records which are intended
 to be used for expressing configuration options. 
 <A>defaults</A> represents the "default record", and <A>useroptions</A> 

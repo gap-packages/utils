@@ -41,7 +41,7 @@ but continue to be defined in <Package>AutoDoc</Package>.
 <Heading>Functions for printing</Heading>
 
 The function <C>PrintOneItemPerLine</C> <Index>PrintOneItemPerLine</Index> 
-was used to prints lists vertically, rather than horizontally. 
+was used to print lists vertically, rather than horizontally. 
 Since a very similar result may be achieved using the &GAP; 
 library functions <C>Perform</C> and <C>Display</C>, 
 this function became obsolete in version 0.61. 
