@@ -22,7 +22,7 @@
 
 ## 0.95 (2026-05-18)
 
- * (18/05/26) PR#93 - avoid using the Small Groups Libeary in examples/
+ * (18/05/26) PR#93 - avoid using the Small Groups Library in examples/
 
 ## 0.94 (2026-04-30)
 

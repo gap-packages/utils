@@ -8,7 +8,7 @@
 This package collects together utility functions from a selection of GAP 
 packages in order to make them more widely visible to other package authors. 
 
-Other generally useful functions, which are not deemed suitable for the main library, and also welcome.  For example, recent additions are functions to convert certain types of group to Magma format.
+Other generally useful functions, which are not deemed suitable for the main library, are also welcome.  For example, recent additions are functions to convert certain types of group to Magma format.
 
 ## Distribution
 

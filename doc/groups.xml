@@ -436,7 +436,7 @@ gap> IdempotentEndomorphisms( q8 );
          Arg="G,H,f1,f2" />
 <Description> 
 Given group homomorphisms <M>f_1 : G_1 \to G_2</M> and <M>f_2 : H_1 \to H_2</M>, 
-this operation return the product homomorphism  
+this operation returns the product homomorphism  
 <M>f_1 \times f_2 : G_1 \times G_2 \to H_1 \times H_2</M>. 
 <P/>
 <Example><![CDATA[
@@ -462,7 +462,7 @@ gap> ImageElm( f, (1,4,3,2)(5,7,6) );
    <Oper Name="DirectProductOfAutomorphismGroups"
          Arg="A1,A2" />
 <Description> 
-Let <M>A_1,A_2</M> be groups of automorphism of groups <M>G_1,G_2</M> 
+Let <M>A_1,A_2</M> be groups of automorphisms of groups <M>G_1,G_2</M> 
 respectively.  The output of this function is a group <M>A_1 \times A_2</M> 
 of automorphisms of <M>G_1 \times G_2</M>. 
 <P/>
