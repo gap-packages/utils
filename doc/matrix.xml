@@ -2,7 +2,7 @@
 <!--                                                                     -->
 <!--  matrix.xml          Utils documentation                            -->
 <!--                                                                     -->
-<!--  Copyright (C) 2015-2026, The GAP Group                                  --> 
+<!--  Copyright (C) 2015-2027, The GAP Group                                  --> 
 <!--                                                                     -->
 <!-- ------------------------------------------------------------------- -->
 
@@ -32,13 +32,27 @@ This function is a partial inverse to the undocumented library operation
 So if <M>L</M> is the list of diagonal decompositions of a matrix <M>M</M> 
 then each entry in <M>L</M> is a list of matrices, and the direct sum of 
 each of these lists is equal to the original <M>M</M>. 
-<P/> 
-In the following examples, <M>M_6</M> is an obvious direct sum 
-with <M>3</M> blocks. 
-<M>M_4</M> is an example with three decompositions, 
-while <M>M_8 = M_4 \oplus M_4</M> has <M>16</M> decompositions (not listed).
+<P/>
+The operation returns a list of decompositions into the maximum number of
+blocks. So, for an <M>n</M>-by-<M>n</M> diagonal matrix,
+a single decomposition into <M>n</M> blocks is returned,
+though there are many decompositions into <M>2,3,\ldots</M>
+or <M>n-1</M> blocks.
+In the following examples, <M>M_3</M> is a diagonal matrix;
+<M>M_6</M> has an obvious decomposition into <M>3</M> blocks 
+(and <M>2</M> decompositions into <M>2</M> blocks);
+<M>M_4</M> is an example with <M>3</M> decompositions into <M>2</M> blocks;
+while <M>M_8 = M_4 \oplus M_4</M> has <M>16</M> decompositions (not listed)
+all with <M>4</M> blocks.
 <P/> 
 <Example><![CDATA[
+gap> M3 := [ [7,0,0], [0,8,0], [0,0,9] ];;  Display( M3 );
+[ [  7,  0,  0 ],
+  [  0,  8,  0 ],
+  [  0,  0,  9 ] ]
+gap> L3 := DirectSumDecompositionMatrices( M3 );
+[ [ [ [ 7 ] ], [ [ 8 ] ], [ [ 9 ] ] ] ]
+
 gap> M6 := [ [1,2,0,0,0,0], [3,4,0,0,0,0], [5,6,0,0,0,0],                       
 >            [0,0,9,0,0,0], [0,0,0,1,2,3], [0,0,0,4,5,6] ];;
 gap> Display( M6 );
@@ -51,6 +65,8 @@ gap> Display( M6 );
 gap> L6 := DirectSumDecompositionMatrices( M6 );
 [ [ [ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ], [ [ 9 ] ], [ [ 1, 2, 3 ], [ 4, 5, 6 ] ] 
      ] ]
+gap> M6 = DirectSumMat( L6[1] ); 
+true
 
 gap> M4 := [ [0,3,0,0], [0,0,0,0], [0,0,0,0], [0,0,4,0] ];;
 gap> Display( M4 );
@@ -62,13 +78,6 @@ gap> L4 := DirectSumDecompositionMatrices( M4 );
 [ [ [ [ 0, 3 ] ], [ [ 0, 0 ], [ 0, 0 ], [ 4, 0 ] ] ], 
   [ [ [ 0, 3 ], [ 0, 0 ] ], [ [ 0, 0 ], [ 4, 0 ] ] ], 
   [ [ [ 0, 3 ], [ 0, 0 ], [ 0, 0 ] ], [ [ 4, 0 ] ] ] ]
-gap> for L in L4 do 
->        A := DirectSumMat( L );; 
->        if ( A = M4 ) then Print( "yes, A = M4\n" ); fi; 
->    od;
-yes, A = M4
-yes, A = M4
-yes, A = M4
 
 gap> M8 := DirectSumMat( M4, M4 );; 
 gap> Display( M8 );
@@ -83,36 +92,9 @@ gap> Display( M8 );
 gap> L8 := DirectSumDecompositionMatrices( M8 );;
 gap> Length( L8 ); 
 16
-
-gap> M3 := [ [0,0,7,0,0,0,0], [0,0,0,8,0,0,0], [0,0,0,0,9,0,0] ];;
-gap> Display( M3 );  
-[ [  0,  0,  7,  0,  0,  0,  0 ],
-  [  0,  0,  0,  8,  0,  0,  0 ],
-  [  0,  0,  0,  0,  9,  0,  0] ]
-gap> L3 := DirectSumDecompositionMatrices( M3 );                  
-[ [ [ [ 0, 0, 7 ] ], [ [ 8 ] ], [ [ 9, 0, 0 ] ] ] ]
-]]></Example>
-<P/>
-
-The current method does not, however, catch all possible decompositions. 
-In the following example the matrix <M>M_5</M> has its third row 
-and third column entirely zero, and the only decomposition found 
-has a <M>[0]</M> factor. 
-There are clearly two <M>2</M>-factor decompositions with a 
-<M>2</M>-by-<M>3</M> and a <M>3</M>-by-<M>2</M> factor, 
-but these are not found at present.
-<P/>
-<Example><![CDATA[
-gap> M5 := [ [1,2,0,0,0], [3,4,0,0,0], [0,0,0,0,0],
->            [0,0,0,6,7], [0,0,0,8,9] ];;
-gap> Display(M5);
-[ [  1,  2,  0,  0,  0 ],
-  [  3,  4,  0,  0,  0 ],
-  [  0,  0,  0,  0,  0 ],
-  [  0,  0,  0,  6,  7 ],
-  [  0,  0,  0,  8,  9 ] ]
-gap> L5 := DirectSumDecompositionMatrices( M5 ); 
-[ [ [ [ 1, 2 ], [ 3, 4 ] ], [ [ 0 ] ], [ [ 6, 7 ], [ 8, 9 ] ] ] ]
+gap> L8[1];
+[ [ [ 0, 3 ] ], [ [ 0 ], [ 0 ], [ 4 ] ], [ [ 0, 0, 3 ] ], 
+  [ [ 0, 0 ], [ 0, 0 ], [ 4, 0 ] ] ]
 ]]></Example>
 </Description>
 </ManSection>
