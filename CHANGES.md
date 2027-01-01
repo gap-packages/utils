@@ -1,6 +1,8 @@
 # CHANGES log for the 'Utils' package
 
-## 1.01 (2026-10-13)
+## 1.03 (2027-01-01)
+
+ * (01/01/27) corrected manual entry for DirectSumDecompositionMatrices
 
 ## 0.99 (2026-09-09)
 

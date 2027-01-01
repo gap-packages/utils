@@ -7,8 +7,8 @@ SetPackageInfo( rec(
 
 PackageName := "utils", 
 Subtitle := "Utility functions in GAP",
-Version := "1.02",
-Date := "19/11/2026", # dd/mm/yyyy format
+Version := "1.03",
+Date := "01/01/2027", # dd/mm/yyyy format
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -144,7 +144,7 @@ TestFile := "tst/testall.g",
 AutoDoc := rec(
     TitlePage := rec(
         Copyright := Concatenation(
-            "© 2015-2026, The GAP Group. <P/>\n", 
+            "© 2015-2027, The GAP Group. <P/>\n", 
             "The &Utils; package is free software; you can redistribute it ", 
             "and/or modify it under the terms of the GNU General ", 
             "Public License as published by the Free Software Foundation; ", 
